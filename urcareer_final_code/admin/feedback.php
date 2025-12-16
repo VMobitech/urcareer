@@ -1,0 +1,198 @@
+<?php
+
+
+	session_start();
+	
+	//Included Files
+	
+	include("class/admin.php");	
+	include("class/dbConnection.php");
+
+
+	//Retrieving Session Variable
+	
+	if(isset($_SESSION["adminId"]))
+	{
+		
+		$adminId = $_SESSION["adminId"];
+		
+		
+	}
+	else
+	{
+		$_SESSION['message'] = "Unauthorized access prohibited";
+		header('Location:index.php');
+	}
+	
+	$title = 'Admin | Feedback';
+	
+	if(isset($_SESSION['success']))
+	{
+		$success = $_SESSION['success'];		
+	}
+	
+	if(isset($_SESSION['failure']))
+	{
+		$failure = $_SESSION['failure'];	
+	}
+	
+	$dbObject = new dbConnection();
+	
+	$con = $dbObject->getConnection();
+	
+	if($con)
+	{
+		$adminObj = new admin();
+		
+		
+		
+	}
+	else
+	{
+		echo mysqli_errno()."<br/>".mysqli_error();
+	}
+	
+?>
+	<?php include("includes/header.php");?>
+	
+	<?php include("includes/sidebar.php");?>
+
+	
+
+      <!--------------------------
+        | Your Page Content Here |
+        -------------------------->
+		<div class = "col-md-12">
+			<style>
+
+			</style>
+			<!-- View All Countries Start-->
+			<div class = "box">
+				<div class = "box-header" >
+					 <h3 class="box-title">View All Feedback</h3>
+				</div>
+				<div class = "box-body table-responsive">
+					<table id = "example" class = "table table-striped table-bordered table-responsive nowrap" style = "word-wrap: break-word; word-break: break-all; white-space: normal;">
+						<thead>
+							<tr>
+								<th>Id</th>
+								<th>Rating</th>
+								<th>Feedback</th>
+								<th>Description</th>
+								<th>Created Date</th>
+							
+								<th>Full Name</th>
+							    <!--<th>Actions</th>-->
+								
+							</tr>
+						</thead>
+						
+						
+					</table>
+				</div>
+			</div>
+			
+			
+		
+   <?php include("includes/footer.php");?>
+   <script>
+	$(document).ready(function() {
+    $('#example').DataTable( {
+		"bProcessing": true,
+        autoWidth : false,
+        "serverSide": true,
+        "ajax": "scripts/feedback_server_processing.php",
+         dom: 'lBfrtip',//'Bfrtip',
+        "buttons": [
+         {
+            extend: 'pdf',
+            exportOptions: {  columns: [0, 1, 2, 3, 4, 5] }
+         },
+          {
+            extend: 'print',
+            exportOptions: {  columns: [ 0, 1, 2, 3, 4, 5] }
+         },
+     
+         {
+            extend: 'csv',
+            exportOptions: {  columns: [ 0, 1, 2, 3, 4, 5] }
+         },
+      ]
+				
+    } );
+	
+	
+} );
+
+
+  </script>
+<style>
+
+ #example td {
+      max-width: 100px;
+	  overflow: hidden;
+      white-space: normal !important; 
+		word-wrap: break-word;  
+     }
+	 
+	
+/* Important part */
+.modal-dialog{
+    overflow-y: initial !important
+}
+.modal-body{
+    height: 500px;
+    overflow-y: auto;
+}
+
+
+
+
+</style>
+
+<script>
+	$(document).on("click", ".open-dialog", function () {
+     var userId = $(this).data('id');
+	 
+	 $.ajax({
+                url:'getUserDetailsById', 
+                type:'POST',
+                data:'user_id='+userId,
+                success:function(html){
+					
+                    $('#user').html(html);
+                    
+                }
+            });
+	 
+	 
+     
+    
+    $('#modal-default1').modal('show');
+});
+</script>
+<script>
+document.getElementById("btnPrint").onclick = function () {
+    printElement(document.getElementById("printThis"));
+}
+
+function printElement(elem) {
+    var domClone = elem.cloneNode(true);
+    
+    var $printSection = document.getElementById("printSection");
+    
+    if (!$printSection) {
+        var $printSection = document.createElement("div");
+        $printSection.id = "printSection";
+        document.body.appendChild($printSection);
+    }
+    
+    $printSection.innerHTML = "";
+    $printSection.appendChild(domClone);
+    window.print();
+}
+</script>
+
+
+
+

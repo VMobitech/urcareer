@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.versatilemobitech.urcareer",
+      "sha256_cert_fingerprints": [
+        "08:52:38:88:2F:58:9C:4C:5F:CD:17:54:69:7D:F6:77:FA:F3:68:7E:9C:A8:47:07:35:A4:70:56:61:1B:8F:7F",
+        "D9:AB:10:9A:F0:13:1B:DA:8D:64:ED:72:AA:E6:93:B9:4C:D8:DD:A6:A0:49:25:A2:32:88:45:4E:2E:00:10:7D"
+      ]
+    }
+  }
+]
